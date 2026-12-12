@@ -25,8 +25,7 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(
-            JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
@@ -102,8 +101,9 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // Allow React running on any localhost port
+        // Allow deployed Vercel frontend and local development
         configuration.setAllowedOriginPatterns(Arrays.asList(
+            "https://reglogfrontend-app.vercel.app",
             "http://localhost:*",
             "http://127.0.0.1:*"
         ));
