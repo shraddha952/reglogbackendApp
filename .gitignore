@@ -32,9 +32,11 @@ build/
 ### VS Code ###
 .vscode/
 
-# Protect application credentials
-application.properties
-**/application.properties
+# Protect local credentials
+application-local.properties
 .env
 .env.*
 *.env
+
+# Allow safe application configuration template
+!src/main/resources/application.properties
